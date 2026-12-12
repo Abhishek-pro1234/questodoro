@@ -1,119 +1,31 @@
 # Questodoro
 
-### A Pomodoro timer, but what if studying was an RPG?
+A Pomodoro timer turned into a mini dungeon RPG so studying feels a little less boring.
 
-I wanted to make focusing a little more fun, so I came up with Questodoro.
+**Play it live:** https://questodoro-livid.vercel.app/
 
-Instead of staring at a plain 25-minute timer, you get to face monsters while you work. Complete a focus session, earn XP, level up, and move on to the next enemy. Think of it as turning your study sessions into a little adventure.
+## Why I built this
+I get distracted easily when staring at a normal 25-minute countdown timer, so I made Questodoro. Instead of just waiting for a clock to run out, you fight monsters while you study—and if you switch tabs, you take damage.
 
-## How does it work?
+## How it works
+1. Start a **25-minute focus session**.
+2. A monster spawns in the dungeon (starting with **The Algebra Ogre**).
+3. Stay on the tab until the timer hits zero to defeat it and earn **XP and gold**.
+4. **Don't switch tabs:** Leaving the page during an active session drains your health and heals the monster (tracked using the Page Visibility API).
+5. Complete daily quests, level up, and cycle through tougher enemies.
 
-- Start a 25-minute focus session.
-- A monster appears in the dungeon.
-- Stay focused until the timer reaches zero to defeat it.
-- Switching tabs or leaving the page during an active session costs health and lets the monster recover.
-- Defeat the monster to earn XP and gold.
-- Level up and take on stronger enemies.
+## Monsters
+* **The Algebra Ogre** (Common)
+* **The Procrastination Dragon** (Rare)
+* **The Exam Lich** (Epic)
+* **The Shadow Overlord** (Legendary)
 
-The goal is simple: make it a little easier to stick with a focus session.
+## What's inside
+* **25-minute focus timer** with battle mechanics (`Begin focus`, `Pause`, `Reset`)
+* **Hero stats & leveling** (Level, XP, Victories, Gold, Health)
+* **Active Quests** (*First Steps*, *Monster Hunter*, *Keep Your Cool*) and a **Chronicle** event log
+* **Tab-switch penalty** so you actually stay off other sites
+* **Auto-save** in your browser using `localStorage` (progress stays on your device/browser)
 
-## Meet your enemies
-
-There are currently four monsters waiting for you:
-
-| Monster | Difficulty |
-|---|---|
-| The Algebra Ogre | Common |
-| The Procrastination Dragon | Rare |
-| The Exam Lich | Epic |
-| The Shadow Overlord | Legendary |
-
-The encounters cycle as you continue playing.
-
-## Features
-
-- 25-minute focus sessions.
-- Monster battles based on completing focus sessions.
-- XP, gold, and a leveling system.
-- Player health and monster health.
-- A penalty for switching tabs during an active session.
-- Quests and a battle chronicle.
-- Progress saving with browser Local Storage.
-- Dark fantasy-inspired interface.
-- Responsive layout for desktop and mobile.
-
-## Built with
-
-I kept the tech stack simple so the project stays lightweight and easy to run:
-
-- HTML
-- CSS
-- Vanilla JavaScript
-- Local Storage
-- Page Visibility API
-
-No framework, build step, or backend is required.
-
-## Project structure
-
-```text
-questodoro/
-├── index.html
-├── game.js
-└── README.md
-```
-
-## Getting started
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Abhishek-pro1234/questodoro.git
-   ```
-
-2. Open the project folder.
-3. Open `index.html` in your browser.
-
-That's it. You're ready to enter the dungeon.
-
-## Deploying on Vercel
-
-Questodoro is a static website, so deploying it is straightforward:
-
-1. Push the project to GitHub.
-2. Import the repository into [Vercel](https://vercel.com/).
-3. Select **Other** as the framework preset.
-4. Leave the build command and output directory empty/default.
-5. Deploy.
-
-## Saving progress
-
-Your progress is saved in your browser using Local Storage. It includes your XP, level, victories, gold, health, current monster, and remaining timer.
-
-Progress is stored per browser, so it won't automatically transfer between devices. An active timer is paused if you reload the page.
-
-## What's next?
-
-This is still a work in progress. A few ideas I'd like to explore:
-
-- An inventory with equipment.
-- A shop where you can spend earned gold.
-- More monsters and boss encounters.
-- Better combat animations and sound effects.
-- Daily quests and achievements.
-- A study statistics page.
-- Custom focus and break durations.
-
-## Feedback and contributions
-
-I'm open to suggestions, ideas, and improvements. If you spot something that could work better or have an idea for a new feature, feel free to open an issue.
-
-## License
-
-This project is licensed under the MIT License.
-
----
-
-**Less scrolling. More slaying.**
-
-Built to make focusing feel a little less boring.
+## Tech stack
+Built with plain **HTML**, **CSS**, and **Vanilla JavaScript** (`index.html` and `game.js`)—no frameworks or build tools needed.
