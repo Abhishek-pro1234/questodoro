@@ -29,3 +29,16 @@ I get distracted easily when staring at a normal 25-minute countdown timer, so I
 
 ## Tech stack
 Built with plain **HTML**, **CSS**, and **Vanilla JavaScript** (`index.html` and `game.js`)—no frameworks or build tools needed.
+
+
+## Monster quiz challenges
+
+During an active focus session, a subject-based question appears at a varied interval of roughly one minute. The focus countdown pauses while the question is open, so answering does not take time away from the session.
+
+Each monster has a question category:
+- The Algebra Ogre: algebra
+- The Procrastination Dragon: arithmetic
+- The Exam Lich: fractions
+- The Shadow Overlord: mixed questions
+
+Correct answers award bonus XP and damage the current monster. Difficulty rises in four level bands and is capped at the highest tier, so progression stays challenging without scaling forever. Question generators are organized into JavaScript classes, making it straightforward to add more subjects later.
