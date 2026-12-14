@@ -22,6 +22,17 @@
     .side-stack{display:grid;gap:16px;align-content:start}.hero-row{display:flex;align-items:center;gap:13px}.avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:8px;background:#33291d;border:1px solid #725b36;font-size:25px}.hero-name{font:600 15px Cinzel,serif}.hero-level{font-size:11px;color:var(--muted);margin-top:4px}.progress{margin-top:17px}.progress .bar-fill{background:linear-gradient(90deg,#7b663b,#d2b16c)}.health .bar-fill{background:linear-gradient(90deg,#713532,#bd5b50)}
     .quest{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #342d25;font-size:12px;line-height:1.5}.quest:last-child{border:0;padding-bottom:0}.quest-mark{color:var(--gold);font-size:15px}.quest strong{display:block;font-weight:600}.quest span{color:var(--muted);font-size:11px}
     .log{height:142px;overflow:auto;font-size:11px;line-height:1.7;color:var(--muted);padding-right:4px}.log p{margin:0 0 6px}.log p:first-child{color:var(--gold2)}.empty{color:#766d60}.footer{text-align:center;color:#746b5e;font-size:10px;letter-spacing:1.5px;margin-top:24px;text-transform:uppercase}
+
+    .quiz-overlay{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:18px;background:#080706df;backdrop-filter:blur(7px)}
+    .quiz-overlay.open{display:grid}.quiz-card{width:min(520px,100%);padding:25px;background:linear-gradient(145deg,#29231b,#171513);border:1px solid #8a7047;border-radius:12px;box-shadow:0 24px 80px #000b}
+    .quiz-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}.quiz-card h2{font:700 22px Cinzel,serif;margin:9px 0 8px;color:var(--gold2)}
+    .quiz-prompt{font-size:16px;line-height:1.6;margin:18px 0}.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .quiz-choice{padding:12px;border:1px solid #514536;border-radius:7px;background:#211e1a;color:var(--text);cursor:pointer;text-align:left}
+    .quiz-choice:hover,.quiz-choice:focus-visible{border-color:var(--gold);background:#33291d}.quiz-choice:disabled{cursor:default;opacity:.8}
+    .quiz-feedback{min-height:44px;margin:14px 0;color:var(--muted);font-size:13px;line-height:1.5}.quiz-feedback.good{color:#a9c99a}.quiz-feedback.bad{color:#e1a39a}
+    .quiz-next{width:100%}.quiz-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:14px;color:var(--muted);font-size:11px}
+    @media(max-width:420px){.quiz-choices{grid-template-columns:1fr}.quiz-card{padding:20px}}
+
     @media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}.header-note{font-size:10px}.panel{padding:18px}.arena{min-height:290px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
@@ -84,6 +95,17 @@
         </section>
       </aside>
     </div>
+    <section class="quiz-overlay" id="quizOverlay" role="dialog" aria-modal="true" aria-labelledby="quizTitle" aria-describedby="quizPrompt">
+      <div class="quiz-card">
+        <div class="quiz-kicker" id="quizKicker">MONSTER CHALLENGE · BONUS XP</div>
+        <h2 id="quizTitle">A challenge appears</h2>
+        <p class="quiz-prompt" id="quizPrompt"></p>
+        <div class="quiz-choices" id="quizChoices"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose the correct answer to strike the monster.</p>
+        <button class="btn quiz-next" id="quizContinue" hidden>Continue battle</button>
+        <div class="quiz-footer"><span id="quizDifficulty">Difficulty: Easy</span><span>Focus timer pauses during questions</span></div>
+      </div>
+    </section>
     <div class="footer">The realm rewards patience · Progress is saved in this browser</div>
   </main>
   <script src="game.js" defer></script>
