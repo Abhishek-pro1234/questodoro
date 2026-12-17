@@ -196,6 +196,7 @@
     elements.statGold.textContent = state.gold;
     elements.monsterRank.textContent = monster.rank;
     elements.monsterArt.textContent = monster.icon;
+    elements.monsterArt.classList.add("pixel-monster");
     elements.monsterName.textContent = monster.name;
     elements.monsterDesc.textContent = monster.description;
     elements.monsterHpText.textContent = `${state.monsterHp} / ${monster.hp}`;
@@ -312,6 +313,9 @@
       const damage = 12 + tier * 4;
       const reward = 8 + tier * 4;
       state.monsterHp = Math.max(0, state.monsterHp - damage);
+      elements.monsterArt.classList.remove("hit");
+      void elements.monsterArt.offsetWidth;
+      elements.monsterArt.classList.add("hit");
       state.xp += reward;
       elements.quizFeedback.textContent = `Correct! ${currentQuestion.explanation} +${reward} XP · ${damage} damage.`;
       elements.quizFeedback.className = "quiz-feedback good";
